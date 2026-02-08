@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Giornaliera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>📅 To-Do di Oggi</h1>
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+{
+  "name": "To-Do Giornaliera",
+  "short_name": "To-Do",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#22c55e"
+}
+// Chiave giornaliera
+const todayKey = new Date().toISOString().slice(0, 10);
+
+// Attività fisse
+const defaultTodos = [
+  { text: "Dormire 6/8 ore", done: false },
+  { text: "Controllare e-mail", done: false },
+  { text: "Controllare calendario", done: false },
+  { text: "Controllare to do list", done: false },
+  { text: "Mangiare sano", done: false },
+  { text: "Preparare o pensare cibo giorno dopo", done: false },
+  { text: "Lavare i denti", done: false },
+  { text: "Allenamento (30 minuti)", done: false },
+  { text: "Studio 4 ore", done: false },
+  { text: "Leggere (5/10 pagine)", done: false },
+  { text: "No p.", done: false }
+];
+
+// Carica dati del giorno
+let todos = JSON.parse(localStorage.getItem(todayKey)) || defaultTodos;
+
+// Salva
+function saveTodos() {
+  localStorage.setItem(todayKey, JSON.stringify(todos));
+}
+
+// Render lista
+function renderTodos() {
+  const list = document.getElementById("todo-list");
+  list.innerHTML = "";
+
+  todos.forEach((todo, index) => {
+    const li = document.createElement("li");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.done;
+
+    const span = document.createElement("span");
+    span.textContent = todo.text;
+    if (todo.done) span.classList.add("done");
+
+    checkbox.addEventListener("change", () => {
+      todos[index].done = checkbox.checked;
+      span.classList.toggle("done");
+      saveTodos();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    list.appendChild(li);
+  });
+}
+
+renderTodos();
+{
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+
+span {
+  margin-left: 12px;
+  font-size: 16px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
